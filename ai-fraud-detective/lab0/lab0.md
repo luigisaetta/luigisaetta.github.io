@@ -2,13 +2,13 @@
 
 ## Introduction
 
-An AI investigator needs both reasoning and a place to execute analysis. You will prepare Python with Conda or venv, use the OCI CLI and OCI SDK credentials to access an OCI Generative AI project and its OCI Sandboxes, and connect the OpenAI Responses API through OpenAI or the alternative OCI Generative AI provider. Preflight checks verify model tool calling and sandbox isolation before you build the agent with Codex.
+An AI investigator needs both reasoning and a place to execute analysis. You will prepare Python with Conda, uv or venv, use the OCI CLI and OCI SDK credentials to access an OCI Generative AI project and its OCI Sandboxes, and connect the OpenAI Responses API through OpenAI or the alternative OCI Generative AI provider. Preflight checks verify model tool calling and sandbox isolation before you build the agent with Codex.
 
 Estimated Time: 5–7 minutes of hands-on work, plus reading, account preparation and provisioning waits.
 
 ### Objectives
 
-* Install dependencies using Conda or venv.
+* Install dependencies using Conda, uv or venv.
 * Configure an OCI project and either model provider.
 * Pass quick and sandbox preflight checks.
 
@@ -33,7 +33,7 @@ cd ai-fraud-detective
 </copy>
 ```
 
-Run every later command from this repository root, never from `labs/`. The walkthrough uses Python 3.12; the package requires Python 3.11 or later.
+Run every later command from this repository root, never from `labs/`. The Conda and uv paths use Python 3.12; the package requires Python 3.11 or later. The commands below use Bash or Zsh on macOS or Linux. On Windows, use WSL and run the commands inside your Linux environment.
 
 Choose one environment path.
 
@@ -53,12 +53,26 @@ conda activate ai-fraud-detective
 </copy>
 ```
 
-**venv:** start outside any other virtual environment. Confirm that your installed interpreter reports Python 3.12.x, then create the environment once:
+**venv:** start in a terminal with no other virtual environment active. Check the version of your Python:
 
 ```bash
 <copy>
-python3.12 --version
-python3.12 -m venv .venv
+python3 --version
+</copy>
+```
+
+Any version from `Python 3.11` up works, for example `Python 3.12.x` or
+`Python 3.14.x`. If it prints an older version, check whether a newer one is
+installed under its own name, for example `python3.12 --version`, and use
+that name instead of `python3` in the next step. If none is 3.11 or later,
+install a recent Python, or follow the uv path below.
+
+`venv` uses an existing Python installation; it does not install a Python
+version for you. Create a local environment in `.venv`, with the Python you checked:
+
+```bash
+<copy>
+python3 -m venv .venv
 </copy>
 ```
 
@@ -72,17 +86,98 @@ source .venv/bin/activate
 
 If venv or ensurepip is unavailable, install your operating system's venv package for that Python version and retry. See the [source venv walkthrough](https://github.com/luigisaetta/ai-fraud-detective/blob/main/docs/setup-venv.md).
 
-Both paths rejoin here. Confirm the active interpreter and install the pinned application dependencies and development tools:
+**uv:** you do not need Conda, nor Python already installed. uv installs Python,
+creates the virtual environment and installs the packages. See the
+[step-by-step uv setup guide](https://github.com/luigisaetta/ai-fraud-detective/blob/main/docs/setup-uv.md).
+
+Skip installation if `uv --version` already prints a version. Install uv with
+the official installer; it downloads uv into `~/.local/bin` and needs no
+administrator rights:
+
+```bash
+<copy>
+curl -LsSf https://astral.sh/uv/install.sh | sh
+</copy>
+```
+
+If you use Homebrew on macOS, you can run `brew install uv` instead.
+The installer adds `~/.local/bin` to your `PATH`, but only for new
+terminals. Close the terminal and open a new one, then check:
+
+```bash
+<copy>
+uv --version
+</copy>
+```
+
+You should see `uv` followed by a version number. Return to the repository
+root in a terminal with no other environment active. If the prompt starts
+with `(base)` or another name in brackets, run `conda deactivate` or
+`deactivate` first. Create the environment once:
+
+```bash
+<copy>
+uv venv --python 3.12 --seed
+</copy>
+```
+
+* `--python 3.12` uses Python 3.12. If uv does not find it on your machine,
+  it downloads it: this happens once, and takes a few seconds.
+* `--seed` also installs `pip` in the environment. uv does not need it, but
+  some messages of the preflight and `AGENTS.md`, the instructions for Codex,
+  use `pip install`: with `--seed` those commands work too.
+
+If a `.venv` folder already exists, for example from the venv path, you do
+not need a new one: skip creation and reuse it, as long as its Python is
+3.11 or later. Activate it now and whenever you return to the repository
+in a new terminal:
+
+```bash
+<copy>
+source .venv/bin/activate
+</copy>
+```
+
+Check the interpreter and install the dependencies:
+
+```bash
+<copy>
+python -c "import sys; print(sys.version); print(sys.executable)"
+uv pip install -r requirements.txt -r requirements-dev.txt
+</copy>
+```
+
+The first line should start with `3.12`, or with the version of the
+`.venv` you reused (3.11 or later), and the path should point to
+`.venv/bin/python` inside your checkout. If it points elsewhere, activate
+the environment again before continuing.
+
+`uv pip install` works like `pip install`: it reads the same files and
+installs into `.venv`.
+
+**Conda and venv:** confirm the active interpreter and install the pinned application dependencies and development tools:
 
 ```bash
 <copy>
 python -c "import sys; print(sys.executable)"
 python -m pip install -r requirements.txt -r requirements-dev.txt
+</copy>
+```
+
+All three paths rejoin here. `requirements.txt` also installs the OCI CLI.
+Run the commands in the terminal where the workshop environment is active:
+
+```bash
+<copy>
 oci --version
 </copy>
 ```
 
-Expected result: Python points into your chosen environment, installation succeeds and the OCI CLI is available. To resume later, enter this checkout and repeat only its activation command. To leave the environment use `conda deactivate` or `deactivate`, respectively.
+It must print 3.96.3 or later. An older CLI, such as one installed with
+Homebrew, does not know the `--sandbox-config` option. `which oci` shows
+which CLI runs.
+
+Expected result: Python points into your chosen environment, installation succeeds and the OCI CLI is 3.96.3 or later. To resume later, enter this checkout and repeat only its activation command. To leave Conda use `conda deactivate`; for uv or venv use `deactivate`.
 
 ## Task 2: Create the Generative AI project
 
@@ -150,6 +245,13 @@ Both paths also require these settings:
 
 * `[oci]`: set `region`, `project_id`, `config_file`, `profile` and `auth` to your project and SDK credentials. Use `auth = "api_key"` for signing keys or `auth = "security_token"` for an authenticated OCI session.
 * `[sandbox]`: leave the supplied defaults unchanged. The sandbox's Python runtime is independent of your local environment.
+* `[decisions]`, for the optional Lab 4: the default uses `OPENAI_API_KEY`.
+  With OCI only, set `provider = "oci"` and `model_id = "openai.gpt-6-luna"`;
+  it uses `OCI_GENAI_API_KEY`. See [Lab 4](../workshops/index.html?lab=lab4).
+
+If `oci.project_id` is still the example value, configuration now reports:
+`oci.project_id is still the example value: set the OCID of the project created in Lab 0, step 2`.
+Replace it with the project OCID saved in Task 2.
 
 Expected result: settings select exactly one investigation model provider while retaining OCI sandbox configuration. Both paths rejoin at Task 4.
 
@@ -163,6 +265,10 @@ python -m fraud_detective.preflight --quick
 
 This checks local dependencies, configuration, OCI credentials, project settings and permissions. It also calls the selected model to check that it can request a tool and continue the conversation; it creates no sandbox. Fix each failed check using its printed hint, then rerun.
 
+The *Lab 4 settings* step checks `[decisions]` and its API key without
+calling the model. It only warns when a key is missing, because Labs 1–3
+do not need it. Follow the hint to configure OpenAI or OCI before Lab 4.
+
 Expected result: quick checks pass for your chosen provider.
 
 ## Task 5: Verify sandbox execution and isolation
@@ -175,13 +281,42 @@ python -m fraud_detective.preflight
 </copy>
 ```
 
-It checks runtime tools, transfers and reads back a file, verifies an outbound request is blocked, and requests cleanup. Provisioning may take several minutes; follow the progress messages.
+It checks runtime tools, transfers and reads back a file, verifies an outbound request is blocked, and requests cleanup.
+
+Under normal conditions, sandbox creation and deletion together take less
+than 20 seconds. Creation may occasionally take several minutes; the preflight
+shows progress while you wait. You can read Lab 1 meanwhile: it does not need
+a sandbox.
+
+A successful run looks like this (shortened):
+
+```text
+ ✔ [ 1/12] Local environment  Python 3.12.0 (...), oci 2.192.0, openai 3.55.1, ...
+ ✔ [ 5/12] Project            fraud-detective: ACTIVE, conversations 720 h, short-term memory (openai.gpt-oss-120b), sandboxes enabled, network MANAGED/DENY_ALL
+ ✔ [ 7/12] Model              openai.gpt-... called get_utc_time, conversation continued on the server (4.4 s)
+ ✔ [ 8/12] Sandbox            RUNNING in ... s (python-3.11, SMALL)
+ ✔ [ 9/12] Runtime tools      python3 grep awk sed timeout unzip curl
+ ✔ [10/12] File transfer      1 MiB written and read back intact (2.0 s)
+ ✔ [11/12] Network isolation  outbound blocked in ... s (...)
+ ✔ [12/12] Cleanup            test sandbox stopped and deleted
+
+All checks passed. You are ready for Lab 1.
+```
 
 Expected result: `All checks passed`. If cleanup reports that the sandbox is still stopping, record its ID and complete deletion in Lab 3.
 
 ## Task 6: Read the coding rules
 
 Read the source checkout's `AGENTS.md`. Codex must preserve provided infrastructure, existing tests, configuration and secrets, and implement only the current lab modules. Do not have Codex read `solutions/` or instructor-only case documentation.
+
+**Tested Codex setup.** The prompts were tested with the Codex extension for
+VS Code (`openai.chatgpt`) 26.1120.50957, with Codex 0.171.0-alpha.13.2,
+model `gpt-6.1-sol` with medium reasoning. A later Codex version, or the
+Codex CLI, should work as well. With a lighter model Codex may need more
+time, and more rounds of fixes, to make the tests pass. The acceptance tests
+are the check whatever the model: if the code still fails them, give Codex
+the test output and ask it to fix the code, or use the reference solution as
+in the source lab's *Stuck?* section.
 
 You configure your own settings in this setup lab; later coding prompts must preserve them. Application tests use synthetic fixtures and fake services so you can check code without cloud calls.
 
@@ -190,4 +325,4 @@ Expected result: you can explain `DENY_ALL`, distinguish `.env` from `.venv`, an
 ## Acknowledgements
 
 * **Author** - L. Saetta
-* **Last Updated By/Date** - L. Saetta, November 2026
+* **Last Updated By/Date** - L. Saetta, December 2026

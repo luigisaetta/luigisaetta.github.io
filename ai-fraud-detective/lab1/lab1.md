@@ -64,6 +64,14 @@ python -m pylint fraud_detective
 
 Expected result: all tests pass, Black reports no required changes and Pylint reports no problems. Do not edit, skip or remove existing tests to achieve this result.
 
+`black --check fraud_detective tests` now checks the lab modules. Black
+skipped them because `.gitignore` lists them; `pyproject.toml` now sets
+`exclude`, so Black no longer reads `.gitignore`.
+
+`git status` does not show `tools.py`: the lab modules are ignored on
+purpose. To keep your work in Git, see
+[Save your work](https://github.com/luigisaetta/ai-fraud-detective/blob/main/docs/save-your-work.md).
+
 ## Task 4: Try the tools by hand (optional)
 
 In a Python session launched from the repository root, use this synthetic fixture:
@@ -92,4 +100,4 @@ You are done when the checks pass and you can explain each tool's bounds. If blo
 ## Acknowledgements
 
 * **Author** - L. Saetta
-* **Last Updated By/Date** - L. Saetta, November 2026
+* **Last Updated By/Date** - L. Saetta, December 2026

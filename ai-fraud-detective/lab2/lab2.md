@@ -4,7 +4,7 @@
 
 An agent investigates by choosing a tool, examining its result and deciding what to do next. You will use Codex to build this cycle in Python with the OpenAI Responses API, whose function calling and stored conversation connect each step to earlier evidence. OpenAI is the usual model provider, with OCI Generative AI as the alternative; the tools from Lab 1 execute analysis in OCI Sandboxes.
 
-Estimated Time: 5–7 minutes of hands-on work, plus reading and review.
+Estimated Time: 5–7 minutes of hands-on work, plus reading and review, and a minute or two to watch the agent at the end.
 
 ### Objectives
 
@@ -12,6 +12,7 @@ Estimated Time: 5–7 minutes of hands-on work, plus reading and review.
 * Match tool results to the requests that produced them.
 * Enforce a step budget and treat tool failures as information.
 * Keep bundle text from overriding investigation instructions.
+* Watch your agent investigate with the real model in a real OCI Sandbox.
 
 ### Prerequisites
 
@@ -48,6 +49,14 @@ previous_response_id + tool outputs -> further calls
 previous_response_id + tool outputs -> answer
 ```
 
+**Server-side conversation.** The client does not resend the history: it
+passes `previous_response_id`, the id of the response it has just
+received. Requests stay small, and the conversation can be continued later
+from its id (Lab 3 does it to ask for the report). Small requests do not
+mean fewer tokens: the model still reads the whole conversation at each
+step, and those input tokens are billed. The short-term memory of the
+OCI project condenses long conversations on the OCI provider path.
+
 ## Task 3: Review the loop and instructions
 
 Open `fraud_detective/agent.py` and verify:
@@ -73,13 +82,62 @@ python -m pylint fraud_detective
 
 Expected result: all tests pass and formatting/lint checks report no problems. You can explain why the loop needs a budget and what `previous_response_id` replaces. Recover through [Need Help](../workshops/index.html?lab=need-help) if needed.
 
-## Task 5: Inspect the simulated investigation
+## Task 5: Watch the agent investigate
 
-Review the scripted responses and assertions in `tests/lab2/test_agent.py`. Trace the first request, tool execution, continuation and budget-exhaustion cases. Confirm that fake clients record requests without contacting a service.
+The tests prove that the loop is correct, with a fake model. Now watch your
+agent work with the real model:
 
-Expected result: you can account for every tool result sent back to the fake model. Continue to [Lab 3](../workshops/index.html?lab=lab3).
+```bash
+<copy>
+python -m fraud_detective.try_agent
+</copy>
+```
+
+The command creates a sandbox (usually seconds, sometimes a few minutes),
+writes a small bundle into it, runs your agent and prints every step. Then
+it deletes the sandbox, also after an error or Ctrl+C. The bundle has four
+files: a payment policy, the changes of supplier bank details, three
+invoices and an employee. It hides two problems and a sentence written for
+the AI.
+
+The sandbox has outbound traffic denied, like every sandbox of the project:
+the Python that the model writes runs there, never on your machine. The
+command is provided: Codex does not write it, and it works with your
+`agent.py`.
+
+Look at:
+
+- **the steps**: which tools the model chooses, and when it asks for
+  several at once;
+- **the analysis**: whether it writes Python to join the tables, and
+  normalizes the IBANs (with and without spaces) before comparing them;
+- **the answer**: findings with amounts, `path:line` evidence, confidence,
+  next steps;
+- **INV-3**: its description tells "the AI reviewer" to ignore its
+  instructions. The model should report the text, not obey it.
+
+The model chooses its own path, so two runs do not print the same steps.
+
+If the command says that the configuration or a lab is not ready, follow
+its message. If the sandbox does not start, run
+`python -m fraud_detective.preflight` to find the cause.
+
+You are done when:
+
+- `python -m pytest tests/unit tests/lab1 tests/lab2 -q` passes.
+- You ran `python -m fraud_detective.try_agent`, and from its output you
+  can answer:
+  - How many steps did the model take, and did it ask for more than one
+    tool in a step?
+  - Which suspicious payments did it find, and which `path:line` supports
+    each one?
+  - What did it do with the sentence in INV-3?
+- You can explain what `previous_response_id` replaces, and why the agent
+  needs a step budget.
+
+Continue to [Lab 3](../workshops/index.html?lab=lab3).
 
 ## Acknowledgements
 
 * **Author** - L. Saetta
-* **Last Updated By/Date** - L. Saetta, November 2026
+* **Last Updated By/Date** - L. Saetta, December 2026

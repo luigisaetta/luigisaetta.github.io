@@ -24,7 +24,10 @@ Work from the participant repository root with the chosen Python environment act
 | Symptom | Action |
 | --- | --- |
 | Wrong Python or missing packages | Reactivate `conda activate ai-fraud-detective` or `source .venv/bin/activate`; reinstall both requirements files with `python -m pip`. |
+| `No such option: --sandbox-config` when you create the project | The OCI CLI is too old. Activate the workshop environment and check that `oci --version` prints 3.96.3 or later; `which oci` shows which CLI runs. |
 | Configuration check fails | Fix the named setting in `config/settings.toml` or the secret privately in `.env`. Exported environment variables override `.env`. |
+| `oci.project_id is still the example value` | Set the OCID of the project created in Lab 0, Task 2. |
+| *Lab 4 settings* warns | Only optional Lab 4 needs these settings. Set `OPENAI_API_KEY`, or use `[decisions] provider = "oci"` and `model_id = "openai.gpt-6-luna"` with `OCI_GENAI_API_KEY`. This check calls neither provider. |
 | Project returns 404 / NotAuthorizedOrNotFound | Check the project ID, region, OCI profile/session and compartment permissions with your administrator. |
 | OpenAI model request returns 401/403/404 | Check `OPENAI_API_KEY`, model access and `[model] provider/model_id`. OCI credentials do not grant OpenAI access. |
 | OCI model request returns 401/403/404 | Check `OCI_GENAI_API_KEY`, region/model availability and API-key principal policy. SDK user credentials are separate. |
@@ -33,6 +36,17 @@ Work from the participant repository root with the chosen Python environment act
 | Network isolation fails | Verify `MANAGED` / `DENY_ALL`. Create a correctly configured project if necessary; its network policy is immutable. |
 | Sandbox start times out | Check service state/capacity; review `sandbox.ready_timeout_seconds` before retrying. |
 | Lab 4 API or model unavailable | Verify the independent `[decisions]` configuration and provider access. Skip this optional lab if unavailable. |
+
+For the uv path:
+
+| Symptom | Fix |
+| --- | --- |
+| `command not found: uv` after the installation | Open a new terminal. If it still fails, run `source $HOME/.local/bin/env` and check again; if your shell is not Bash or Zsh, add `~/.local/bin` to your `PATH`. |
+| `curl` or `uv venv` fails with a certificate error behind a corporate proxy | Set `export UV_NATIVE_TLS=1`, so that uv uses the certificates of your operating system, then retry. If you use a proxy, also set `HTTPS_PROXY`. |
+| `uv venv` cannot download Python | Install Python 3.12 another way (python.org, Homebrew or your Linux packages), then rerun `uv venv --python 3.12 --seed`: uv uses the Python it finds. |
+| `No module named pip` | The environment was created without `--seed`. Use `uv pip install …`, or create the environment again with `--seed`. |
+| `python` is older than 3.11, or is not in `.venv` | The environment is not active: `source .venv/bin/activate`. |
+| `oci --version` prints a version older than 3.96.3 | Another OCI CLI comes first in `PATH`: activate `.venv` again, or remove the old CLI. |
 
 After correcting the issue, rerun:
 
@@ -52,6 +66,10 @@ Run the current lab's documented acceptance command. A missing new module is exp
 
 If you need to catch up, ask the instructor for assistance with the current lab.
 
+The lab modules are ignored on purpose. `git status --ignored fraud_detective`
+shows them; [Save your work](https://github.com/luigisaetta/ai-fraud-detective/blob/main/docs/save-your-work.md)
+explains how to keep them in your own branch or copy them outside the repository.
+
 Expected result: the current and prerequisite lab tests pass, and you can explain the implementation. Keep formatting and lint checks from the lab as part of completion.
 
 ## Task 3: Recover an investigation and finish cleanup
@@ -59,6 +77,11 @@ Expected result: the current and prerequisite lab tests pass, and you can explai
 A missing `.sha256` reference or changed archive must stop before sandbox creation. Restore the intended bundle and its trusted reference rather than bypassing integrity checks. Do not replace a trusted reference merely to make a modified archive pass.
 
 If the report has failed citation marks, review the trace and use Lab 3's retained-sandbox workflow to inspect the cited file and line.
+
+For Lab 2's `python -m fraud_detective.try_agent`, follow the printed
+configuration or missing-lab message. If the sandbox does not start, run
+full preflight to find the cause. If deletion fails, the command prints
+the sandbox ID and asks you to remove it later with the cleanup command.
 
 List resources before deleting anything:
 
@@ -83,4 +106,4 @@ Expected result: owned sandboxes are deleted and any remaining resources have an
 ## Acknowledgements
 
 * **Author** - L. Saetta
-* **Last Updated By/Date** - L. Saetta, November 2026
+* **Last Updated By/Date** - L. Saetta, December 2026

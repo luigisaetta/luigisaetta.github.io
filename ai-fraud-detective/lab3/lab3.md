@@ -53,6 +53,10 @@ Codex builds `fraud_detective/report.py` and `fraud_detective/cli.py`, testing w
 * The CLI runs Integrity, Sandbox, Bundle, Investigation, Report and Cleanup in that order. It verifies the local reference hash before sandbox creation, then verifies the uploaded copy before extraction in the sandbox.
 * Cleanup runs after errors and Ctrl+C, respects ownership of attached sandboxes, and warns about slow deletion without discarding a completed report.
 
+The banner example in `prompts/lab3.md` shows the tested model,
+`openai.gpt-6.1-sol`, and a maximum of 15 steps. Your run displays the
+model selected in your configuration.
+
 ## Task 3: Run the checks
 
 ```bash
@@ -83,7 +87,13 @@ Wait for the six stages to finish. This first run requests deletion of the sandb
 | `out/halden-ap-q3-2026-report.json` | Structured report and bundle hash |
 | `out/halden-ap-q3-2026-trace.md` | Every tool call, analysis code and output |
 
-Open the Markdown report in your editor. A verified citation confirms that its first cited line exists, not that every line of a range or the model's conclusion is correct. Check the report independently:
+Open the Markdown report in your editor. For each citation such as
+`ap/invoices.csv:2317`, the CLI reads the first cited line in the sandbox
+and marks it ✔ or ✘. A ✘ means the model cited a line that does not
+exist. A ✔ only means that the line exists, not that it supports the
+finding: open the line and check it, as an investigator would.
+
+Check the report independently:
 
 * Does each finding follow from cited evidence and quantify its exposure without double counting?
 * Do the cited observations support the interpretation? Compare them with the tool outputs recorded in the trace; Task 5 lets you rerun the investigation and inspect evidence in a retained sandbox.
@@ -136,7 +146,102 @@ It asks for confirmation, deletes `STOPPED` or `FAILED` sandboxes and asks runni
 
 Expected result: tests pass, report and trace exist, you can explain and verify the evidence, and owned sandbox resources are deleted. Continue to [optional Lab 4](../workshops/index.html?lab=lab4) only if you want decision support on the saved JSON report. See [Need Help](../workshops/index.html?lab=need-help) for recovery.
 
+## Task 7: Try the local UI (optional)
+
+If you prefer a web page to the terminal, the repository includes a local
+UI in `ui/`. It runs the same commands as Lab 3 and Lab 4 and shows the
+report, the trace and the decision support. It needs Node.js; the labs do
+not. See [the UI guide](https://github.com/luigisaetta/ai-fraud-detective/blob/main/ui/README.md).
+
+Before you start:
+
+* Complete Lab 3. The decision support also needs **Lab 4** and its API key in
+  `.env`: `OPENAI_API_KEY`, or `OCI_GENAI_API_KEY` with the Decisions API on
+  OCI (see [Lab 4](../workshops/index.html?lab=lab4)).
+* Generate the sample case with `python -m fraud_detective.make_bundle` if
+  you have not already done so.
+* Install Node.js 20.9 or later and npm; check with `node --version`.
+
+Open a terminal at the repository root and activate the workshop
+environment, as for the labs:
+
+```bash
+<copy>
+conda activate ai-fraud-detective
+</copy>
+```
+
+With uv or venv, run `source .venv/bin/activate` instead. Then go to `ui/`:
+
+```bash
+<copy>
+cd ui
+</copy>
+```
+
+Install the packages, only the first time:
+
+```bash
+<copy>
+npm install
+</copy>
+```
+
+Start the UI:
+
+```bash
+<copy>
+npm run dev
+</copy>
+```
+
+Open [the local UI](http://127.0.0.1:3000). Stop the UI with Ctrl+C.
+
+The UI uses the `python` of the terminal where you started it. To use
+another interpreter, set its absolute path before `npm run dev`, for example
+from `ui/`:
+
+```bash
+<copy>
+FRAUD_DETECTIVE_PYTHON="$PWD/../.venv/bin/python" npm run dev
+</copy>
+```
+
+A relative path does not work: the UI runs Python from the repository root.
+
+1. **Investigation.** Choose the bundle and select **Start investigation**.
+   Under **Options** you can set the step budget and the task, keep the
+   sandbox, or reuse a kept one, like `--max-steps`, `--task`, `--keep` and
+   `--sandbox-id` of the CLI. **Stop** works like Ctrl+C: the CLI still
+   cleans up its sandbox before it exits.
+2. **Report.** When the run finishes, the report opens. Earlier reports in
+   `out/` are in the **Saved reports** list. The **Trace** tab shows every
+   tool call.
+3. **Decision support.** In the **Decision support** tab, select
+   **Ask the Decisions API**. The bars show the probability of a deliberate
+   act and that the money can still be stopped; the marks are the
+   thresholds of Lab 4.
+
+Only one command runs at a time. Each run overwrites the files of the same
+bundle in `out/`, as the CLI does: copy them elsewhere if you want to keep
+them.
+
+The UI shows financial and personal data, and text from the bundle that may
+try to give orders to an AI:
+
+* it listens only on `127.0.0.1` and refuses requests from other sites;
+* the API keys stay in `.env`, read by Python: they never reach the browser;
+* a bundle can be chosen only from `bundles/`, a report only from `out/`;
+* the report and the trace are shown as text, never as HTML.
+
+Do not expose the UI on a network. When finished, stop the UI, return to
+the repository root with `cd ..`, and complete Task 6 for any sandbox you
+kept or reused.
+
+Expected result: you can view the report and trace in the local UI, and
+optionally ask for decision support after completing Lab 4.
+
 ## Acknowledgements
 
 * **Author** - L. Saetta
-* **Last Updated By/Date** - L. Saetta, November 2026
+* **Last Updated By/Date** - L. Saetta, December 2026

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Decision support asks focused questions about evidence already collected. In this optional lab, you will use Codex to build a Python module that sends the saved report to the OpenAI Decisions API and reads probabilities and a suggested action. The OpenAI Responses API performed the investigation in earlier labs; the Decisions API helps investigators assess its results using thresholds they choose themselves, without starting an OCI Sandbox.
+Decision support asks focused questions about evidence already collected. In this optional lab, you will use Codex to build a Python module that sends the saved report to the OpenAI Decisions API, on OpenAI or OCI Generative AI, and reads probabilities and a suggested action. The OpenAI Responses API performed the investigation in earlier labs; the Decisions API helps investigators assess its results using thresholds they choose themselves, without starting an OCI Sandbox.
 
 Estimated Time: 5–7 minutes of hands-on work, plus reading and review.
 
@@ -16,12 +16,17 @@ Estimated Time: 5–7 minutes of hands-on work, plus reading and review.
 
 * A completed Lab 3 JSON report at `out/halden-ap-q3-2026-report.json`.
 * Workshop environment active, commands run from the repository root.
-* An OpenAI API key with access to the source's Decisions API model for the usual path, including when the investigation used OCI.
+* The `[decisions]` section of `config/settings.toml` and its API key in `.env`, on OpenAI or OCI Generative AI.
 * Read `AGENTS.md`, `prompts/lab4.md` and `tests/lab4/test_decisions.py`.
 
 ## Task 1: Configure the decision provider
 
-The decision provider is independent of `[model]`. Edit the existing `[decisions]` section in your participant checkout's `config/settings.toml`:
+The `[decisions]` section is separate from `[model]`, so you can run Labs
+1–3 on one provider and Lab 4 on the other. Edit the existing section in
+your participant checkout's `config/settings.toml`.
+
+**On OpenAI**, the usual setup: keep the section as it is and set
+`OPENAI_API_KEY` in `.env`.
 
 ```toml
 [decisions]
@@ -29,7 +34,19 @@ provider = "openai"
 model_id = "gpt-6-luna"
 ```
 
-Keep `OPENAI_API_KEY` in your private `.env`. For the OCI alternative, set `provider = "oci"`, `model_id = "openai.gpt-6-luna"`, configure `[oci] region` and set `OCI_GENAI_API_KEY`. Confirm the required OCI API-key permissions with your administrator.
+**On OCI Generative AI**, if you ran Labs 1–3 on OCI and have no OpenAI key:
+use the `OCI_GENAI_API_KEY` you already have, and the region in `[oci]`.
+The model must be available there; the workshop was tested in
+`eu-frankfurt-1`.
+
+```toml
+[decisions]
+provider = "oci"
+model_id = "openai.gpt-6-luna"
+```
+
+The preflight checks these settings in its *Lab 4 settings* step. It only
+warns when a key is missing, because Labs 1–3 do not need it.
 
 Both paths rejoin at Task 2 and use the same test and run commands. Confirm that your provider offers the Decisions API and selected model; if unavailable, you can finish the workshop after Lab 3.
 
@@ -86,4 +103,4 @@ Expected result: you can explain the difference between open-ended investigation
 ## Acknowledgements
 
 * **Author** - L. Saetta
-* **Last Updated By/Date** - L. Saetta, November 2026
+* **Last Updated By/Date** - L. Saetta, December 2026
