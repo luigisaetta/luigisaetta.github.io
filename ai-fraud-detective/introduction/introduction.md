@@ -45,11 +45,13 @@ Estimated Time: 40–60 minutes for Labs 0–3 including reading and code review
 * Model access through OpenAI, the usual path, or OCI Generative AI, the alternative. OCI provides the sandbox in both cases.
 * Budget for model calls and cloud resources.
 
-## Task 1: Follow the investigation journey
+### Workshop resources
 
 For detailed setup and lab instructions, see the [documentation in the source repository](https://github.com/luigisaetta/ai-fraud-detective#readme).
 
 If you are short on time, follow the [Easy Path](https://github.com/luigisaetta/ai-fraud-detective/blob/main/docs/easy-path.md). Set up your environment and run the quick preflight in Lab 0, then use the reference solutions to run the investigation and review the report without writing the lab modules.
+
+## Task 1: Follow the investigation journey
 
 1. If you are building the lab modules with Codex, work through Labs 0–3 in order:
 
