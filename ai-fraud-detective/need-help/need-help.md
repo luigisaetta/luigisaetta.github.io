@@ -4,6 +4,8 @@
 
 Recovery starts by identifying the failing component. Python and pytest check the code built with Codex; the supplied preflight checks use the OCI SDK to verify access to OCI Generative AI projects and OCI Sandboxes, and test the OpenAI Responses API through the selected provider. For optional Lab 4, check the separate OpenAI Decisions API configuration. Start with the smallest relevant check before retrying an investigation.
 
+For questions about this workshop or its lab instructions, email Luigi Saetta at `luigi.saetta@oracle.com`.
+
 Estimated Time: 5–10 minutes as needed.
 
 ### Objectives
