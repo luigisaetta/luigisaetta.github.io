@@ -61,7 +61,7 @@ If you prefer a web page to the terminal, an optional local UI shows the
 report, trace and decision support. Lab 3 explains how to start it after
 completing the application.
 
-Expected result: you can describe what your investigator will produce and how you will assess it. Continue with [Lab 0](../workshops/index.html?lab=lab0).
+Expected result: you can describe what your investigator will produce and how you will assess it. Open [Get Started](../workshops/index.html?lab=cloud-login) to sign in to your OCI tenancy, then continue to Lab 0.
 
 ## Acknowledgements
 

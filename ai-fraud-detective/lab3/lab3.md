@@ -144,7 +144,7 @@ python -m fraud_detective.cleanup --delete
 
 It asks for confirmation, deletes `STOPPED` or `FAILED` sandboxes and asks running sandboxes to stop without waiting. Rerun later to delete those still stopping. Verify that your sandbox IDs are gone. Preserve shared projects, policies and keys. If you created a dedicated project, snapshots or temporary keys, review and remove those separately in the appropriate console when finished; retain reports only as needed and deactivate your Python environment.
 
-Expected result: tests pass, report and trace exist, you can explain and verify the evidence, and owned sandbox resources are deleted. Continue to [optional Lab 4](../workshops/index.html?lab=lab4) only if you want decision support on the saved JSON report. See [Need Help](../workshops/index.html?lab=need-help) for recovery.
+Expected result: tests pass, report and trace exist, you can explain and verify the evidence, and owned sandbox resources are deleted. Continue to [optional Lab 4](../workshops/index.html?lab=lab4) only if you want decision support on the saved JSON report. See [Workshop troubleshooting](../workshops/index.html?lab=need-help) for recovery.
 
 ## Task 7: Try the local UI (optional)
 

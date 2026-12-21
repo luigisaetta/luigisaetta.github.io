@@ -95,7 +95,7 @@ print(tools.call("read_file", {"path": "../../etc/passwd", "start_line": 1, "end
 
 Expected result: a listing, a matching evidence line and an `ERROR:` for the outside path. The JSON string in the second call matches how model arguments arrive in Lab 2.
 
-You are done when the checks pass and you can explain each tool's bounds. If blocked, use [Need Help](../workshops/index.html?lab=need-help), then continue to [Lab 2](../workshops/index.html?lab=lab2).
+You are done when the checks pass and you can explain each tool's bounds. If blocked, use [Workshop troubleshooting](../workshops/index.html?lab=need-help), then continue to [Lab 2](../workshops/index.html?lab=lab2).
 
 ## Acknowledgements
 

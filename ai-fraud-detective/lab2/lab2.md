@@ -80,7 +80,7 @@ python -m pylint fraud_detective
 </copy>
 ```
 
-Expected result: all tests pass and formatting/lint checks report no problems. You can explain why the loop needs a budget and what `previous_response_id` replaces. Recover through [Need Help](../workshops/index.html?lab=need-help) if needed.
+Expected result: all tests pass and formatting/lint checks report no problems. You can explain why the loop needs a budget and what `previous_response_id` replaces. Recover through [Workshop troubleshooting](../workshops/index.html?lab=need-help) if needed.
 
 ## Task 5: Watch the agent investigate
 

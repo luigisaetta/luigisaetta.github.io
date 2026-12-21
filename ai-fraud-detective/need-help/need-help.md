@@ -1,4 +1,4 @@
-# Need Help?
+# Workshop troubleshooting
 
 ## Introduction
 

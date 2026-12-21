@@ -98,7 +98,7 @@ Check every indicator against your report. Does the report contain enough eviden
 
 In `build_questions`, try combining "stopped or recovered" in place of the unpaid-amount question. Run Task 4 again and compare the answers with the precise claims in your own report. The revised wording mixes a payment not yet made with recovery after payment. Restore the original question and rerun the tests.
 
-Expected result: you can explain the difference between open-ended investigation and bounded decision support, why questions need observable criteria, and who selects thresholds. No sandbox cleanup is needed for this module; ensure Lab 3 cleanup is complete and retain decision files only as needed. Use [Need Help](../workshops/index.html?lab=need-help) for recovery.
+Expected result: you can explain the difference between open-ended investigation and bounded decision support, why questions need observable criteria, and who selects thresholds. No sandbox cleanup is needed for this module; ensure Lab 3 cleanup is complete and retain decision files only as needed. Use [Workshop troubleshooting](../workshops/index.html?lab=need-help) for recovery.
 
 ## Acknowledgements
 
