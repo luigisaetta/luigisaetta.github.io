@@ -108,4 +108,5 @@ Expected result: owned sandboxes are deleted and any remaining resources have an
 ## Acknowledgements
 
 * **Author** - L. Saetta
+* **Workshop support contact** - Luigi Saetta (`luigi.saetta@oracle.com`)
 * **Last Updated By/Date** - L. Saetta, December 2026
