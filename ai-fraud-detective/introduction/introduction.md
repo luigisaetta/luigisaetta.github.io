@@ -47,20 +47,22 @@ Estimated Time: 40–60 minutes for Labs 0–3 including reading and code review
 
 ## Task 1: Follow the investigation journey
 
-Work through Labs 0–3 in order:
+1. Work through Labs 0–3 in order:
 
-* **Lab 0 — Prepare the environment:** set up Python, model access and OCI Sandboxes, then check that they are ready.
-* **Lab 1 — Give the agent tools:** use Codex to build Python tools that explore records in an OCI Sandbox.
-* **Lab 2 — Build the investigation loop:** use the OpenAI Responses API to choose tools, use their results and decide when to stop, then watch the agent investigate a small bundle with the real model in an OCI Sandbox.
-* **Lab 3 — Produce and review the report:** investigate the case in an OCI Sandbox, review the report and release cloud resources.
+    * **Lab 0 — Prepare the environment:** set up Python, model access and OCI Sandboxes, then check that they are ready.
+    * **Lab 1 — Give the agent tools:** use Codex to build Python tools that explore records in an OCI Sandbox.
+    * **Lab 2 — Build the investigation loop:** use the OpenAI Responses API to choose tools, use their results and decide when to stop, then watch the agent investigate a small bundle with the real model in an OCI Sandbox.
+    * **Lab 3 — Produce and review the report:** investigate the case in an OCI Sandbox, review the report and release cloud resources.
 
-**Lab 4 is optional.** It uses the OpenAI Decisions API to support the investigators' next decision. The application is complete after Lab 3.
+    **Lab 4 is optional.** It uses the OpenAI Decisions API to support the investigators' next decision. The application is complete after Lab 3.
 
-If you prefer a web page to the terminal, an optional local UI shows the
-report, trace and decision support. Lab 3 explains how to start it after
-completing the application.
+    If you prefer a web page to the terminal, an optional local UI shows the
+    report, trace and decision support. Lab 3 explains how to start it after
+    completing the application.
 
-Expected result: you can describe what your investigator will produce and how you will assess it. Open [Get Started](../workshops/index.html?lab=cloud-login) to sign in to your OCI tenancy, then continue to Lab 0.
+    Expected result: you can describe what your investigator will produce and how you will assess it.
+
+You may now [**proceed to the next lab**](../workshops/index.html?lab=cloud-login) to sign in to your OCI tenancy, then continue to Lab 0.
 
 ## Acknowledgements
 
