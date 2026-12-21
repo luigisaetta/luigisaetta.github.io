@@ -181,14 +181,28 @@ Expected result: Python points into your chosen environment, installation succee
 
 ## Task 2: Create the Generative AI project
 
-OCI is required even with OpenAI as the model provider. Configure the OCI CLI/SDK credentials in `~/.oci/config` using your organization's approved process. Use a region supporting sandboxes and matching your project. The source examples use `eu-frankfurt-1`; availability and quota must be checked for your tenancy.
+OCI is required even with OpenAI as the model provider. Choose the OCI
+profile in `~/.oci/config` that has permission to create the project in
+your compartment. Use a region that supports OCI Sandboxes and has
+capacity in your tenancy.
 
-Replace `YOUR_COMPARTMENT_OCID` before executing:
+Set `YOUR_OCI_AUTH` to `api_key` for a profile with an OCI API signing key
+or to `security_token` for a profile created with `oci session authenticate`.
+Follow your organization's approved process for setting up credentials.
+The model provider's API key is configured separately in Task 3.
+
+Replace the other `YOUR_...` placeholders with your compartment OCID,
+profile name, and region. If your OCI config file is stored elsewhere,
+change `--config-file` to its path. See the [OCI CLI authentication guide](https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/clitoken.htm).
 
 ```bash
 <copy>
 oci generative-ai generative-ai-project create \
   --compartment-id YOUR_COMPARTMENT_OCID \
+  --config-file "$HOME/.oci/config" \
+  --profile YOUR_OCI_PROFILE \
+  --region YOUR_OCI_REGION \
+  --auth YOUR_OCI_AUTH \
   --display-name fraud-detective \
   --conversation-config file://config/project-conversation.json \
   --short-term-memory-optimization-config file://config/project-short-term-memory.json \
@@ -243,7 +257,7 @@ For OpenAI, obtain the key through your OpenAI platform account. For OCI, obtain
 
 Both paths also require these settings:
 
-* `[oci]`: set `region`, `project_id`, `config_file`, `profile` and `auth` to your project and SDK credentials. Use `auth = "api_key"` for signing keys or `auth = "security_token"` for an authenticated OCI session.
+* `[oci]` uses the project OCID from Task 2 as `project_id`. Set `region`, `config_file`, `profile`, and `auth` to the values used to access that project.
 * `[sandbox]`: leave the supplied defaults unchanged. The sandbox's Python runtime is independent of your local environment.
 * `[decisions]`, for the optional Lab 4: the default uses `OPENAI_API_KEY`.
   With OCI only, set `provider = "oci"` and `model_id = "openai.gpt-6-luna"`;

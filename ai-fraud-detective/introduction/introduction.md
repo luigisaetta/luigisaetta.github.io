@@ -9,23 +9,22 @@ You will explore five ideas and the technologies behind them:
 * **Build with Codex.** Codex helps you write and review the Python application from the lab prompts and tests.
 * **Investigate with the OpenAI Responses API.** Its function calling lets the agent request tools and carry evidence forward through a multi-step investigation, using OpenAI as the usual model provider or OCI Generative AI as the alternative.
 * **Contain analysis with OCI Sandboxes.** They execute the agent's Python analysis with outbound network access disabled, keeping generated code away from your local system.
-* **Make evidence reviewable.** SHA-256 checks detect changes to the case archive, and the OpenAI Responses API produces a structured report whose citations investigators can check.
+* **Make evidence reviewable.** The OpenAI Responses API produces a structured report whose citations investigators can check against the case records.
 * **Support decisions with the OpenAI Decisions API.** Optional Lab 4 asks focused questions about the saved report and returns probabilities, on OpenAI or OCI Generative AI; investigators decide what action to take.
 
 Your application will investigate the supplied case bundle and produce a forensic report in Markdown and JSON, plus a trace of its analysis. The report brings together findings, amounts at risk, supporting evidence, explained anomalies and next steps. You will know you have succeeded when you can follow its conclusions back to the records and explain which conclusions the evidence supports.
 
-### Why a sandbox, if the data is intact?
+### Why use a sandbox?
 
-- **The code is untrusted.** The model writes and runs Python that nobody
-  reviewed. A bug or a wrong command must not run where there is access to
-  the ERP, to credentials or to other data, even when the bundle is clean.
-- **The data is sensitive.** Supplier and payroll bank details, employee
-  records: with outbound traffic denied, not even a model error can send
-  them anywhere.
-- **Integrity is not trust.** The hash proves that nobody changed the data
-  after the extraction, not who wrote it. Invoice descriptions and emails
-  come from suppliers, and the rows under investigation were entered by the
-  suspect. Some of that text tries to manipulate the AI.
+- **Generated code can make mistakes.** The application runs that code in
+  the sandbox, away from ERP systems, credentials, and unrelated data on
+  your computer.
+- **The sandbox blocks outbound network access.** The local application
+  sends tool results used in the investigation to the configured model
+  provider. Use the fictional workshop data.
+- **Case records can contain untrusted text.** Invoice descriptions and
+  emails may contain instructions aimed at the agent. Treat that text as
+  evidence during the investigation.
 
 The case data, cloud connections and testing framework are provided. You build the investigation tools and the agent that uses them, then turn its work into a report you can review.
 
@@ -34,7 +33,7 @@ Estimated Time: 40–60 minutes for Labs 0–3 including reading and code review
 ### Objectives
 
 * Build an AI investigator with Codex and review its work.
-* Protect the evidence and contain the code used to analyse it.
+* Protect the evidence and contain the code used to analyze it.
 * Assess findings through citations, uncertainty and a record of the analysis.
 * Optionally turn a completed report into focused decision-support questions.
 

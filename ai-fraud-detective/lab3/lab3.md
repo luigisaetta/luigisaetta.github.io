@@ -2,7 +2,7 @@
 
 ## Introduction
 
-A useful investigation leaves a trail another person can check. You will use Codex to complete the Python application: SHA-256 checks detect changes to the case archive, OCI Sandboxes execute the analysis, and the OpenAI Responses API turns the investigation conversation into a structured JSON report rendered as Markdown for review. You will inspect its citations and execution trace, then release the sandbox resources.
+A useful investigation leaves a trail another person can check. You will use Codex to complete the Python application. OCI Sandboxes execute the analysis, and the OpenAI Responses API turns the investigation conversation into a structured JSON report rendered as Markdown for review. You will inspect its citations and execution trace, then release the sandbox resources.
 
 Estimated Time: 5–7 minutes of hands-on work, plus code review, model execution and sandbox waits.
 
@@ -89,9 +89,10 @@ Wait for the six stages to finish. This first run requests deletion of the sandb
 
 Open the Markdown report in your editor. For each citation such as
 `ap/invoices.csv:2317`, the CLI reads the first cited line in the sandbox
-and marks it ✔ or ✘. A ✘ means the model cited a line that does not
-exist. A ✔ only means that the line exists, not that it supports the
-finding: open the line and check it, as an investigator would.
+and marks it ✔ or ✘. A ✔ confirms that the first cited line exists.
+A ✘ means the citation could not be verified. The format may be invalid,
+the file or line may be missing, or the sandbox read may have failed.
+Review the cited evidence to decide whether it supports the finding.
 
 Check the report independently:
 
