@@ -1,5 +1,5 @@
 {
-  "workshoptitle": "AI Fraud Detective",
+  "workshoptitle": "AI Fraud Detective using OCI Enterprise AI and OpenAI models",
   "tutorials": [
     {
       "title": "Introduction",
@@ -22,7 +22,7 @@
       "filename": "../lab3/lab3.md"
     },
     {
-      "title": "Lab 4 (optional) \u2014 Decision support with the Decisions API",
+      "title": "Lab 4: Decision support with the Decisions API (optional)",
       "filename": "../lab4/lab4.md"
     },
     {

@@ -1,4 +1,4 @@
-# AI Fraud Detective
+# AI Fraud Detective using OCI Enterprise AI and OpenAI models
 
 ## Introduction
 
