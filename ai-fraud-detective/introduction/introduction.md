@@ -39,7 +39,7 @@ Estimated Time: 40–60 minutes for Labs 0–3 including reading and code review
 
 ### Prerequisites
 
-* Git, Codex and a Bash or Zsh terminal on macOS or Linux; on Windows, use WSL.
+* Git and a Bash or Zsh terminal on macOS or Linux. On Windows, use WSL. You need Codex if you plan to build the lab modules.
 * Conda, uv or an installed Python 3.11 or later interpreter for venv; Lab 0 walks through all three environment choices.
 * An OCI account with permission and capacity to use sandboxes, plus OCI credentials. Lab 0 installs and checks the OCI command-line tools.
 * Model access through OpenAI, the usual path, or OCI Generative AI, the alternative. OCI provides the sandbox in both cases.
@@ -47,7 +47,11 @@ Estimated Time: 40–60 minutes for Labs 0–3 including reading and code review
 
 ## Task 1: Follow the investigation journey
 
-1. Work through Labs 0–3 in order:
+For detailed setup and lab instructions, see the [documentation in the source repository](https://github.com/luigisaetta/ai-fraud-detective#readme).
+
+If you are short on time, follow the [Easy Path](https://github.com/luigisaetta/ai-fraud-detective/blob/main/docs/easy-path.md). Set up your environment and run the quick preflight in Lab 0, then use the reference solutions to run the investigation and review the report without writing the lab modules.
+
+1. If you are building the lab modules with Codex, work through Labs 0–3 in order:
 
     * **Lab 0 — Prepare the environment:** set up Python, model access and OCI Sandboxes, then check that they are ready.
     * **Lab 1 — Give the agent tools:** use Codex to build Python tools that explore records in an OCI Sandbox.

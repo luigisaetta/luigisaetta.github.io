@@ -338,7 +338,9 @@ Estimated Time: 5–7 minutes of hands-on work, plus reading, account preparatio
 
     Expected result: you can explain `DENY_ALL`, distinguish `.env` from `.venv`, and identify which service stores your investigation conversation.
 
-You may now [**proceed to the next lab**](../workshops/index.html?lab=lab1).
+If you are short on time, follow the [Easy Path](https://github.com/luigisaetta/ai-fraud-detective/blob/main/docs/easy-path.md) to run the investigation with the reference solutions after setup and the quick preflight.
+
+You may now [**proceed to the next lab**](../workshops/index.html?lab=lab1) if you are building the tools with Codex.
 
 ## Acknowledgements
 
